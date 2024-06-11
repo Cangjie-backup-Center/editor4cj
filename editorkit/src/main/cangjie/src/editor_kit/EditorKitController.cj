@@ -28,7 +28,7 @@ public class EditorKitController {
     private var textCompHeight = 0.0
     private var valid: Bool = false
     private var suggestionList: ObservedArrayList<String> = ObservedArrayList<String>()
-    private var lineHeightArray: ArrayList<Int64> = ArrayList<Int64>()
+    private var lineHeightArray: ArrayList<Float64> = ArrayList<Float64>()
 
     private var spanHeight = 0.0
     private let padLen = 3.0
@@ -250,7 +250,7 @@ public class EditorKitController {
             }
             let res = calcTextSize(array[i])
             this.lines[i].setLineNo(res[0])
-            this.lineHeightArray.append(res[0])
+            this.lineHeightArray.append(res[1])
             if (i == 0) {
                 this.lines[i].setHeight(res[1])
             } else {
@@ -259,7 +259,7 @@ public class EditorKitController {
         }
         getHeight()
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-        this.editorKit.getOrThrow().setlineHeightArray(ObservedArrayList<Int64>(this.lineHeightArray))
+        this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
     }
 
     private func setEmptyLine() {
@@ -270,10 +270,10 @@ public class EditorKitController {
         this.lines[0].setValue("")
         this.lines[0].setLineNo(1)
         this.lines[0].setHeight(this.spanHeight)
-        this.lineHeightArray.append(1)
+        this.lineHeightArray.append(this.spanHeight)
         getHeight()
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
-        this.editorKit.getOrThrow().setlineHeightArray(ObservedArrayList<Int64>(this.lineHeightArray))
+        this.editorKit.getOrThrow().setlineHeightArray(this.lineHeightArray)
     }
 
     // 计算单行文本高度

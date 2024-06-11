@@ -39,7 +39,7 @@ public class EditorKit {
     @State var textCompHeight = 0.0
 
     // 记录文本真实占据行数信息
-    @State var lineHeightArray: ObservedArrayList<Int64> = ObservedArrayList<Int64>()
+    var lineHeightArray: LineHeightDataSource = getLineHeightDS()
 
     @State var valid = false
 
@@ -106,25 +106,32 @@ public class EditorKit {
                         .chainAnimation(false)
                         .editMode(false)
                 }
-                Text("") {
-                    ForEach(lineHeightArray, itemGeneratorFunc: {item: Int64, idx: Int64 =>
-                        Span("${idx + 1}\n")
-                            .fontColor(gutterTextColor)
-                        ForEach(createArray(item-1), itemGeneratorFunc: {item1: Int64, idx1: Int64 =>
-                            Span(" \n")
-                        })
+
+                List() {
+                    LazyForEach(lineHeightArray, itemGeneratorFunc: {item: Float64, idx: Int64 =>
+                        ListItem(){
+                            Text("${idx + 1}")
+                                .fontSize(editorKitController.getFontSize().vp)
+                                .width(100.percent)
+                                .height(item)
+                                .align(Alignment.Top)
+                                .textAlign(TextAlign.End)
+                                .fontColor(gutterTextColor)
+                        }.editable(false)
                     })
                 }
-                    .width(textCompWidth)
-                    .height(textCompHeight)
-                    .padding(top: 0.0, left: 0.0, right: 3.0, bottom: 0.0)
-                    .fontSize(editorKitController.getFontSize().vp)
-                    .textAlign(TextAlign.End)
-                    .align(Alignment.Top)
-                    .backgroundColor(gutterColor)
-                    .onTouch( {event =>
-                        editorKitController.setPopWindowHidden()
-                    })
+                .width(textCompWidth)
+                .height(textCompHeight)
+                .padding(top: 0.0, left: 0.0, right: 3.0, bottom: 0.0)
+                .align(Alignment.Top)
+                .backgroundColor(gutterColor)
+                .onTouch( {event =>
+                    editorKitController.setPopWindowHidden()
+                })
+                .listDirection(Axis.Vertical)
+                .chainAnimation(false)
+                .editMode(false)
+
                 Divider()
                     .height(textCompHeight)
                     .width(1.0)
@@ -244,8 +251,9 @@ public class EditorKit {
         suggestionList = arr
     }
 
-    func setlineHeightArray(arr: ObservedArrayList<Int64>) {
-        lineHeightArray = arr
+    func setlineHeightArray(arr: ArrayList<Float64>) {
+        lineHeightArray.setData(arr)
+        lineHeightArray.notifyChange()
     }
 
     func setPopPosition(pos: (Float64, Float64)) {
