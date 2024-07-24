@@ -74,7 +74,8 @@ public class PhpProcessor <: LanguageProcessor {
             let parser = Parser()
             let language = getLanguageFromStr("Php")
             parser.setLanguage(language)
-            let pContent = getProcessedContent(spansValue)
+            var pContent = getProcessedContent(spansValue)
+            pContent = "<?php\n\n" + spansValue + "\n?>"
             var tree: Tree
             if (oldTree.isNull()) {
                 tree = parser.parseString(pContent)
@@ -86,6 +87,12 @@ public class PhpProcessor <: LanguageProcessor {
             this.tokenList.clear()
             getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
+            this.tokenList.remove(this.tokenList.size-1)
+            this.tokenList.remove(0)
+            for (token in this.tokenList) {
+                token.setStart(token.getStart()-7)
+                token.setEnd(token.getEnd()-7)
+            }
             tree.close()
             parser.close()
         } catch (e: Exception) {

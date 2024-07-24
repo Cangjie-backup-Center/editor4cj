@@ -3,8 +3,8 @@
 package editorkit.language_base.model
 
 public class TokenInfo<T> {
-    private let start: UIntNative
-    private let end: UIntNative
+    private var start: UIntNative
+    private var end: UIntNative
     private let name: String
     private var tsType: T
 
@@ -33,5 +33,13 @@ public class TokenInfo<T> {
 
     public func setTsType(tsType: T) {
         this.tsType = tsType
+    }
+
+    public func setStart(start: UIntNative) {
+        this.start = start
+    }
+
+    public func setEnd(end: UIntNative) {
+        this.end = end
     }
 }
