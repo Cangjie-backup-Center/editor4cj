@@ -1275,11 +1275,10 @@ public class CStyler <: LanguageStyler {
      * 进行c语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult>
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult>
 }
 ```
 
@@ -1307,10 +1306,9 @@ public class CProcessor <: LanguageProcessor {
     * 对spansValue字符串进行C代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的C代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1389,11 +1387,10 @@ public class CJStyler <: LanguageStyler {
      * 进行cangjie语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1421,10 +1418,9 @@ public class CangjieProcessor <: LanguageProcessor {
     * 对spansValue字符串进行Cangjie代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的Cangjie代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1507,11 +1503,10 @@ public class GoStyler <: LanguageStyler {
      * 进行go语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1539,10 +1534,9 @@ public class GoProcessor <: LanguageProcessor {
     * 对spansValue字符串进行go代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的go代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1621,11 +1615,10 @@ public class JavaStyler <: LanguageStyler {
      * 进行java语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1653,10 +1646,9 @@ public class JavaProcessor <: LanguageProcessor {
     * 对spansValue字符串进行java代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的java代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1739,11 +1731,10 @@ public class KotlinStyler <: LanguageStyler {
      * 进行kotlin语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1771,10 +1762,9 @@ public class KotlinProcessor <: LanguageProcessor {
     * 对spansValue字符串进行kotlin代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的kotlin代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1857,11 +1847,10 @@ public class SwiftStyler <: LanguageStyler {
      * 进行Swift语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -1889,10 +1878,9 @@ public class SwiftProcessor <: LanguageProcessor {
     * 对spansValue字符串进行swift代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的swift代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -1975,11 +1963,10 @@ public class CppStyler <: LanguageStyler {
      * 进行Cpp语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2007,10 +1994,9 @@ public class CppProcessor <: LanguageProcessor {
     * 对spansValue字符串进行cpp代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的cpp代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2094,11 +2080,10 @@ public class CSharpStyler <: LanguageStyler {
      * 进行Csharp语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2126,10 +2111,9 @@ public class CSharpProcessor <: LanguageProcessor {
     * 对spansValue字符串进行csharp代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的csharp代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2212,11 +2196,10 @@ public class PythonStyler <: LanguageStyler {
      * 进行Python语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2244,10 +2227,9 @@ public class PythonProcessor <: LanguageProcessor {
     * 对spansValue字符串进行python代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的python代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2332,11 +2314,10 @@ public class RustStyler <: LanguageStyler {
      * 进行Rust语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2364,10 +2345,9 @@ public class RustProcessor <: LanguageProcessor {
     * 对spansValue字符串进行rust代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的rust代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2452,11 +2432,10 @@ public class JavascriptStyler <: LanguageStyler {
      * 进行javascript语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2484,10 +2463,9 @@ public class JavascriptProcessor <: LanguageProcessor {
     * 对spansValue字符串进行javascript代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的javascript代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2576,11 +2554,10 @@ public class TypescriptStyler <: LanguageStyler {
      * 进行typescript语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -2608,10 +2585,9 @@ public class TypescriptProcessor <: LanguageProcessor {
     * 对spansValue字符串进行typescript代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的typescript代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -2845,6 +2821,78 @@ public class Languages {
     */
     public static func Scala(): CPointer<Unit> {
         unsafe { tree_sitter_scala() }
+    }
+    
+    /*	
+    * 获得指向Html语言的结构体指针
+    *
+    * 返回值: 指向Html语言的结构体指针类型
+    */
+    public static func Html(): CPointer<Unit> {
+        unsafe { tree_sitter_html() }
+    }
+
+	/*	
+    * 获得指向Bash语言的结构体指针
+    *
+    * 返回值: 指向Bash语言的结构体指针类型
+    */
+    public static func Bash(): CPointer<Unit> {
+        unsafe { tree_sitter_bash() }
+    }
+
+	/*	
+    * 获得指向Racket语言的结构体指针
+    *
+    * 返回值: 指向Racket语言的结构体指针类型
+    */
+    public static func Racket(): CPointer<Unit> {
+        unsafe { tree_sitter_racket() }
+    }
+
+	/*	
+    * 获得指向Objc语言的结构体指针
+    *
+    * 返回值: 指向Objc语言的结构体指针类型
+    */
+    public static func Objc(): CPointer<Unit> {
+        unsafe { tree_sitter_objc() }
+    }
+
+	/*	
+    * 获得指向Objcpp语言的结构体指针
+    *
+    * 返回值: 指向Objcpp语言的结构体指针类型
+    */
+    public static func Objcpp(): CPointer<Unit> {
+        unsafe { tree_sitter_objcpp() }
+    }
+
+	/*	
+    * 获得指向Haskell语言的结构体指针
+    *
+    * 返回值: 指向Haskell语言的结构体指针类型
+    */
+    public static func Haskell(): CPointer<Unit> {
+        unsafe { tree_sitter_haskell() }
+    }
+
+	/*	
+    * 获得指向Perl语言的结构体指针
+    *
+    * 返回值: 指向Perl语言的结构体指针类型
+    */
+    public static func Perl(): CPointer<Unit> {
+        unsafe { tree_sitter_perl() }
+    }
+
+	/*	
+    * 获得指向R语言的结构体指针
+    *
+    * 返回值: 指向R语言的结构体指针类型
+    */
+    public static func R(): CPointer<Unit> {
+        unsafe { tree_sitter_r() }
     }
 }
 ```
@@ -3088,11 +3136,10 @@ public class PhpStyler <: LanguageStyler {
      * 进行php语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3120,10 +3167,9 @@ public class PhpProcessor <: LanguageProcessor {
     * 对spansValue字符串进行php代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的php代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3218,11 +3264,10 @@ public class RubyStyler <: LanguageStyler {
      * 进行ruby语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3250,10 +3295,9 @@ public class RubyProcessor <: LanguageProcessor {
     * 对spansValue字符串进行ruby代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的ruby代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3332,11 +3376,10 @@ public class SqlStyler <: LanguageStyler {
      * 进行sql语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3364,10 +3407,9 @@ public class SqlProcessor <: LanguageProcessor {
     * 对spansValue字符串进行Sql代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的Sql代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3528,11 +3570,10 @@ public class DartStyler <: LanguageStyler {
      * 进行dart语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3560,10 +3601,9 @@ public class DartProcessor <: LanguageProcessor {
     * 对spansValue字符串进行dart代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的dart代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3640,11 +3680,10 @@ public class ScalaStyler <: LanguageStyler {
      * 进行scala语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3672,10 +3711,9 @@ public class ScalaProcessor <: LanguageProcessor {
     * 对spansValue字符串进行scala代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的scala代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3752,11 +3790,10 @@ public class ErlangStyler <: LanguageStyler {
      * 进行erlang语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3784,10 +3821,9 @@ public class ErlangProcessor <: LanguageProcessor {
     * 对spansValue字符串进行erlang代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的erlang代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3860,11 +3896,10 @@ public class ElixirStyler <: LanguageStyler {
      * 进行elixir语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -3892,10 +3927,9 @@ public class ElixirProcessor <: LanguageProcessor {
     * 对spansValue字符串进行elixir代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的elixir代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -3974,11 +4008,10 @@ public class LuaStyler <: LanguageStyler {
      * 进行lua语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4006,10 +4039,9 @@ public class LuaProcessor <: LanguageProcessor {
     * 对spansValue字符串进行lua代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的lua代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4096,11 +4128,10 @@ public class HtmlStyler <: LanguageStyler {
      * 进行html语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4128,10 +4159,9 @@ public class HtmlProcessor <: LanguageProcessor {
     * 对spansValue字符串进行html代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的html代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4218,11 +4248,10 @@ public class BashStyler <: LanguageStyler {
      * 进行bash语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4250,10 +4279,9 @@ public class BashProcessor <: LanguageProcessor {
     * 对spansValue字符串进行bash代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的bash代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4335,11 +4363,10 @@ public class RacketStyler <: LanguageStyler {
      * 进行racket语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4367,10 +4394,9 @@ public class RacketProcessor <: LanguageProcessor {
     * 对spansValue字符串进行racket代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的racket代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4452,11 +4478,10 @@ public class ObjCStyler <: LanguageStyler {
      * 进行objc语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4484,10 +4509,9 @@ public class ObjCProcessor <: LanguageProcessor {
     * 对spansValue字符串进行objc代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的objc代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4567,11 +4591,10 @@ public class ObjCppStyler <: LanguageStyler {
      * 进行objcpp语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4599,10 +4622,9 @@ public class ObjCppProcessor <: LanguageProcessor {
     * 对spansValue字符串进行objcpp代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的objcpp代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4682,11 +4704,10 @@ public class HaskellStyler <: LanguageStyler {
      * 进行haskell语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4714,10 +4735,9 @@ public class HaskellProcessor <: LanguageProcessor {
     * 对spansValue字符串进行haskell代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的haskell代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4796,11 +4816,10 @@ public class PerlStyler <: LanguageStyler {
      * 进行perl语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4828,10 +4847,9 @@ public class PerlProcessor <: LanguageProcessor {
     * 对spansValue字符串进行perl代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的perl代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
@@ -4909,11 +4927,10 @@ public class RStyler <: LanguageStyler {
      * 进行r语言代码词法分析及归类
      * 
      * 参数 String - 代码上下文
-     * 参数 lineStart - 触发位置所在行的起始位置
-     * 参数 lineEnd - 触发位置所在行的结束位置
+     * 参数 oldTree - 代码语法树
      * 返回值 ArrayList<SyntaxHighlightResult> - 需要高亮的token位置信息及着色类型
      */
-    public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): ArrayList<SyntaxHighlightResult> 
+    public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> 
 }
 ```
 
@@ -4941,10 +4958,9 @@ public class RProcessor <: LanguageProcessor {
     * 对spansValue字符串进行r代码解析，并将解析结果放置于tokenList列表
     *
     * 参数 spansValue - 待解析的r代码
-    * 参数 lineStart - 触发位置所在行的起始位置
-    * 参数 lineEnd - 触发位置所在行的结束位置
+    * 参数 oldTree - 代码语法树
     */
-	public func execute(spansValue: String, lineStart: Int64, lineEnd: Int64): Unit
+	public func execute(spansValue: String, oldTree: Tree): Unit
 }
 ```
 
