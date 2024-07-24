@@ -192,8 +192,10 @@ public class EditorKit {
                         }
                         pasteTimer.value = Timer.once(200 * Duration.millisecond) {
                             spawn(Main) {
+                                editorKitController.isUpdate = true
                                 paste()
                                 isPaste = false
+                                editorKitController.isUpdate = false
                                 pasteTimer.value = None
                             }
                         }
