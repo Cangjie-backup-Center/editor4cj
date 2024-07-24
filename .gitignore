@@ -10,3 +10,6 @@
 **/cjpm.lock
 oh_modules/
 BuildProfile.ets
+
+**/ability_mainability_entry.cj
+**/module_**_entry.cj
