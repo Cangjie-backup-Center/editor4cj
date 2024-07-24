@@ -10,7 +10,7 @@ internal import editorkit.treesitter.*
 
 public class RubyProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUBYTOKEN>>()
-    private let methodList = ["method"]
+    private let methodList = ["method", "call"]
     private let leafNodeList = ["string", "comment"]
 
     public func getTokenList() {
