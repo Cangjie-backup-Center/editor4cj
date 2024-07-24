@@ -101,8 +101,6 @@ public enum SCALATOKEN {
     // Quoted strings include single-quoted strings and double-quoted strings
     | QUOTED_STRING
 
-    // | SHEBANG
-
     // Comments include single-line comments and block comments.
     | COMMENT
 
@@ -110,7 +108,6 @@ public enum SCALATOKEN {
     | METHOD
 
     | IDENTIFIER
-    // | WHITESPACE
     | BAD_CHARACTER
 
 }
@@ -201,11 +198,9 @@ public func printScalaTOKEN(scalaToken: SCALATOKEN) {
         case SCALATOKEN.POUND => "POUND"
         case SCALATOKEN.LT => "LT"
         case SCALATOKEN.QUOTED_STRING => "QUOTED_STRING"
-        // case SCALATOKEN.SHEBANG => "SHEBANG"
         case SCALATOKEN.ANNOTATION => "ANNOTATION"
         case SCALATOKEN.COMMENT => "COMMENT"
         case SCALATOKEN.IDENTIFIER => "IDENTIFIER"
-        // case SCALATOKEN.WHITESPACE => "WHITESPACE"
         case SCALATOKEN.BAD_CHARACTER => "BAD_CHARACTER"
     }
 }

@@ -48,9 +48,6 @@ public class HaskellProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-
-        let typeStr = printHaskellTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -82,7 +79,6 @@ public class HaskellProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Haskell")
             let parser = Parser()
             let language = getLanguageFromStr("Haskell")
             parser.setLanguage(language)
@@ -98,7 +94,6 @@ public class HaskellProcessor <: LanguageProcessor {
             this.tokenList.clear()
             getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
-            // rootNode.toString()
             tree.close()
             parser.close()
         } catch (e: Exception) {

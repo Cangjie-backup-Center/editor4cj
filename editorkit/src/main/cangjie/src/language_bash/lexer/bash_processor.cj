@@ -78,7 +78,6 @@ public class BashProcessor <: LanguageProcessor {
             this.tokenList.clear()
             getTokenInfoList(pContent, rootNode, Option<Node>.None)
             oldTree.setTree(tree.clone())
-            // rootNode.toString()
             tree.close()
             parser.close()
         } catch (e: Exception) {

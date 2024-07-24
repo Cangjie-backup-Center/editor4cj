@@ -33,7 +33,6 @@ public class PerlProcessor <: LanguageProcessor {
         var tsType = getPerlTokenFromStr(nodeType, nameStr)
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
-                                println("parent node: ${pNode.getNodeType().toString()}")
                                 if (!pNodeIsMissing) {
                                     if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
                                         tsType = PERLTOKEN.FUNCTION
@@ -49,9 +48,6 @@ public class PerlProcessor <: LanguageProcessor {
 
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-
-        let typeStr = printPerlTOKEN(tsType)
-        printTokenUnitInfo(nodeType, typeStr, startByte, endByte, nameStr)
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
@@ -83,7 +79,6 @@ public class PerlProcessor <: LanguageProcessor {
 
     public func execute(spansValue: String, oldTree: Tree): Unit {
         try {
-            println("Perl")
             let parser = Parser()
             let language = getLanguageFromStr("Perl")
             parser.setLanguage(language)
