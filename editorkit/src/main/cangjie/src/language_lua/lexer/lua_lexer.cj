@@ -58,7 +58,7 @@ func getLuaTOKENFromStr(str: String): LUATOKEN {
         case "%" | "&" => LUATOKEN.MOD
         case "?" => LUATOKEN.QUEST
         case "'" | "\"" => LUATOKEN.QUOTED
-        case "commment" => LUATOKEN.COMMENT
+        case "comment" => LUATOKEN.COMMENT
         case "identifier" => LUATOKEN.IDENTIFIER
         case "string_content" => LUATOKEN.QUOTED_STRING
         case _ => LUATOKEN.BAD_CHARACTER
