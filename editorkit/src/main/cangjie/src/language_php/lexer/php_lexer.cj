@@ -7,7 +7,7 @@ func getPhpTOKENFromStr(str: String): PHPTOKEN {
 
     var token: PHPTOKEN = match (phpTypeStr) {
         case "literal" | "integer" | "float"=> PHPTOKEN.NUMBER_LITERAL
-        case "php_tag" | "text_interpolation"=> PHPTOKEN.PHP_TAG
+        case "php_tag" | "text_interpolation" | "?>"=> PHPTOKEN.PHP_TAG
         case "abstract" => PHPTOKEN.ABSTRACT
         case "as" => PHPTOKEN.AS
         case "break" => PHPTOKEN.BREAK
