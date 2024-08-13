@@ -2,9 +2,8 @@
 
 package editorkit.language_javascript
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_javascript.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_javascript.lexer.JavascriptStyler
 
 public class JavascriptLanguage <: Language {
     private var languageName: String

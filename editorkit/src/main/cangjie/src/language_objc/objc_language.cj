@@ -2,9 +2,8 @@
 
 package editorkit.language_objc
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_objc.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_objc.lexer.ObjCStyler
 
 public class ObjCLanguage <: Language {
     private var languageName: String

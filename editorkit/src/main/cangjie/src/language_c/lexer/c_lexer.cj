@@ -2,8 +2,6 @@
 
 package editorkit.language_c.lexer
 
-internal import editorkit.language_base.common.*
-
 let C_FUNCTION_NAMES = [
     "abort",
     "abs",

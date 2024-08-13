@@ -2,8 +2,16 @@
 
 package editorkit.editor_kit
 
-public class EditorKitController {
+internal import ohos.measure.MeasureOptions
+internal import ohos.measure.Measure
+internal import std.math.ceil
+internal import std.collection.HashSet
+internal import editorkit.editor_kit.utils.ColorScheme
+internal import editorkit.editor_kit.utils.ColorSchemeBuilder
+internal import editorkit.editor_kit.widget.*
+internal import editorkit.editor_kit.editorKitUtils.*
 
+public class EditorKitController {
     public EditorKitController(
         private var width!: Float64,
         private var height!: Float64,
@@ -219,7 +227,7 @@ public class EditorKitController {
         this.editorKit.getOrThrow().setTextCompWidth(this.textCompWidth)
         getLines()
         this.isUpdate = true
-        timer.value = Timer.once(150 * Duration.millisecond) {
+        timer.value = Timer.once(Duration.millisecond * 150) {
             spawn(Main) {
                 this.editorKit.getOrThrow().flushScrollY()
                 updateEditorSpanStyle()
@@ -259,7 +267,7 @@ public class EditorKitController {
         this.textCompHeight = getCompHeight(this.textCompHeight, this.height)
         this.editorKit.getOrThrow().setTextCompHeight(this.textCompHeight)
         this.editorKit.getOrThrow().setHeight(this.height)
-        timer1.value = Timer.once(100 * Duration.millisecond) {
+        timer1.value = Timer.once(Duration.millisecond * 100) {
             spawn(Main) {
                 this.editorKit.getOrThrow().setCursorInView()
                 timer1.value = None

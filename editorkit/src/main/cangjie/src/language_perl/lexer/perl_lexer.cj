@@ -2,8 +2,6 @@
 
 package editorkit.language_perl.lexer
 
-internal import editorkit.language_base.common.*
-
 let PERL_TYPE_ARRAY = Array<String>(["__FILE__", "__LINE__", "__PACKAGE__", "__SUB__", "__END__", "__DATA__", "my", "our", "local", "sub"])
 
 func isPerlType(str: String): Bool {

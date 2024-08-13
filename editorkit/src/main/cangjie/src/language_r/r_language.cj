@@ -2,9 +2,8 @@
 
 package editorkit.language_r
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_r.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_r.lexer.RStyler
 
 public class RLanguage <: Language {
     private var languageName: String

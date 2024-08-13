@@ -2,8 +2,6 @@
 
 package editorkit.language_scala.lexer
 
-internal import editorkit.language_base.common.*
-
 func getScalaTokenFromStr(str: String): SCALATOKEN {
     
     var token: SCALATOKEN = match (str) {

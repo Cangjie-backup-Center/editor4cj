@@ -2,8 +2,6 @@
 
 package editorkit.language_haskell.lexer
 
-internal import editorkit.language_base.common.*
-
 let LITERAL_ARRAY= Array<String>(["True", "False"])
 let HASKELL_TYPE_ARRAY = Array<String>(["class", "where", "default", "data", "deriving", "forall", "import", "let", "in", "instance", "newtype", "type", "qualified",
 "as", "hiding", "foreign", "infix", "infixr", "infixl", "family", "representational", "role", "nominal", "export", "phantom", "export", "module", "anyclass", "stock"])

@@ -2,8 +2,6 @@
 
 package editorkit.language_elixir.lexer
 
-internal import editorkit.language_base.common.*
-
 let ELIXIR_KEY_ARRAY = ["def", "defstruct", "case", "cond", "for", "if", "unless", "try", "raise", "throw", "quote", "unquote", "super", "defmodule", "defp", "defstruct", "defprotocol", "defimpl", "defmacro", "defmacrop", "defdelegate", "defguard", "defguardp", "defcallback", "defoverridable", "import", "require", "use"]
 let PREDEFINED_ARRAY = ["__MODULE__", "__DIR__", "__ENV__"]
 

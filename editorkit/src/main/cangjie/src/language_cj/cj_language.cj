@@ -2,9 +2,8 @@
 
 package editorkit.language_cj
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_cj.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_cj.lexer.CJStyler
 
 public class CJLanguage <: Language {
     private var languageName: String

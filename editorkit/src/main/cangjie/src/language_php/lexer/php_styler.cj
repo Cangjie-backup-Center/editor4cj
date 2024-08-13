@@ -2,12 +2,11 @@
 
 package editorkit.language_php.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.treesitter.*
-internal import ohos.base.*
-internal import ohos.component.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class PhpStyler <: LanguageStyler {
     private var languageName: String

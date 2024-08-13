@@ -2,7 +2,7 @@
 
 package editorkit.editor_kit.utils
 
-internal import ohos.base.*
+internal import ohos.base.Color
 
 public class ColorScheme {
     public ColorScheme(

@@ -2,9 +2,8 @@
 
 package editorkit.language_html
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_html.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_html.lexer.HtmlStyler
 
 public class HtmlLanguage <: Language {
     private var languageName: String

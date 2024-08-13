@@ -2,8 +2,7 @@
 
 package editorkit.language_base.common
 
-internal import std.collection.*
-internal import editorkit.treesitter.*
+internal import editorkit.treesitter.Languages
 
 public func getLanguageFromStr(str: String): CPointer<Unit> {
     match(str) {

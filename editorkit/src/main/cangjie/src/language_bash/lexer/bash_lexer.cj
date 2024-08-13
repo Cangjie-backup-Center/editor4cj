@@ -2,8 +2,6 @@
 
 package editorkit.language_bash.lexer
 
-internal import editorkit.language_base.common.*
-
 func getBashTokenFromStr(str: String): BASHTOKEN {
     
     var token: BASHTOKEN = match (str) {

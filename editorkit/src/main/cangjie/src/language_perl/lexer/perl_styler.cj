@@ -2,10 +2,11 @@
 
 package editorkit.language_perl.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.model.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.treesitter.*
+internal import std.collection.ArrayList
+internal import editorkit.language_base.model.SyntaxHighlightResult
+internal import editorkit.language_base.model.TokenType
+internal import editorkit.language_base.styler.LanguageStyler
+internal import editorkit.treesitter.Tree
 
 public class PerlStyler <: LanguageStyler {
     private var languageName: String

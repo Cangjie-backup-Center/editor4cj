@@ -2,11 +2,12 @@
 
 package editorkit.language_ruby.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.processor.*
-internal import editorkit.language_base.common.*
-internal import editorkit.language_base.model.*
-internal import editorkit.treesitter.*
+internal import editorkit.language_base.processor.LanguageProcessor
+internal import editorkit.language_base.common.getLanguageFromStr
+internal import editorkit.language_base.common.getProcessedContent
+internal import editorkit.language_base.model.TokenInfo
+internal import editorkit.treesitter.Node
+internal import editorkit.treesitter.Parser
 
 public class RubyProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<RUBYTOKEN>>()
@@ -49,10 +50,6 @@ public class RubyProcessor <: LanguageProcessor {
         }
         let token = TokenInfo(startByte, endByte, nameStr, tsType)
         this.tokenList.append(token)
-
-        if (nameStr == "a") {
-            AppLog.info("a: ${printRubyTOKEN(tsType)}")
-        }
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {

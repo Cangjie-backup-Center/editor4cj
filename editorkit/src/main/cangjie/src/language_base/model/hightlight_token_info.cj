@@ -2,7 +2,7 @@
 
 package editorkit.language_base.model
 
-internal import ohos.base.*
+internal import ohos.base.Color
 
 public class TokenColorInfo{
     private var start: Int32

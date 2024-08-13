@@ -2,8 +2,9 @@
 
 package editorkit.editor_kit.widget
 
-internal import std.collection.*
-internal import editorkit.editor_kit.editorKitUtils.*
+internal import editorkit.editor_kit.editorKitUtils.SuggestionProvider
+internal import editorkit.editor_kit.editorKitUtils.LineInfo
+internal import std.collection.HashSet
 
 public class AutoCompletePlugin {
     private var languageName: String

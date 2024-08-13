@@ -2,9 +2,8 @@
 
 package editorkit.language_perl
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_perl.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_perl.lexer.PerlStyler
 
 public class PerlLanguage <: Language {
     private var languageName: String

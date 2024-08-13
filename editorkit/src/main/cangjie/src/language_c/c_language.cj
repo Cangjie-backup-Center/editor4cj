@@ -2,9 +2,8 @@
 
 package editorkit.language_c
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_c.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_c.lexer.CStyler
 
 public class CLanguage <: Language {
     private var languageName: String

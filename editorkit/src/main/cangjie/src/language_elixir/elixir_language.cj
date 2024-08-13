@@ -2,9 +2,8 @@
 
 package editorkit.language_elixir
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_elixir.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_elixir.lexer.ElixirStyler
 
 public class ElixirLanguage <: Language {
     private var languageName: String

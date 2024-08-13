@@ -2,9 +2,8 @@
 
 package editorkit.language_typescript
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_typescript.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_typescript.lexer.TypescriptStyler
 
 public class TypescriptLanguage <: Language {
     private var languageName: String

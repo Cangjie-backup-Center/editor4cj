@@ -2,9 +2,8 @@
 
 package editorkit.language_sql
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_sql.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_sql.lexer.SqlStyler
 
 public class SqlLanguage <: Language {
     private var languageName: String

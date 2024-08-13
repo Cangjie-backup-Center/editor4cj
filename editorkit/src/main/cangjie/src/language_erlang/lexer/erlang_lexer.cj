@@ -2,8 +2,6 @@
 
 package editorkit.language_erlang.lexer
 
-internal import editorkit.language_base.common.*
-
 func getErlangTokenFromStr(str: String, name: String): ERLANGTOKEN {
     if (name == "case") {
         return ERLANGTOKEN.CASE

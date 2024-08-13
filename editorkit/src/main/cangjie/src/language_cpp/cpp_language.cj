@@ -2,9 +2,8 @@
 
 package editorkit.language_cpp
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_cpp.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_cpp.lexer.CppStyler
 
 public class CppLanguage <: Language {
     private var languageName: String

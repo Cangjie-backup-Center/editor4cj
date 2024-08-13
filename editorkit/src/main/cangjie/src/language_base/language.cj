@@ -2,7 +2,7 @@
 
 package editorkit.language_base
 
-internal import editorkit.language_base.styler.*
+internal import editorkit.language_base.styler.LanguageStyler
 
 public interface Language {
     func getStyler(): LanguageStyler

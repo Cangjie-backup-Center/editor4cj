@@ -2,8 +2,8 @@
 
 package editorkit.language_base.processor
 
-internal import editorkit.treesitter.*
-internal import editorkit.language_base.common.*
+internal import editorkit.treesitter.Node
+internal import editorkit.treesitter.Tree
 
 public abstract class LanguageProcessor {
 

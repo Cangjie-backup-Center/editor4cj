@@ -2,9 +2,8 @@
 
 package editorkit.language_ruby
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_ruby.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_ruby.lexer.RubyStyler
 
 public class RubyLanguage <: Language {
     private var languageName: String

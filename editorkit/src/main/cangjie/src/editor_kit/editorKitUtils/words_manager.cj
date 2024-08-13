@@ -2,9 +2,9 @@
 
 package editorkit.editor_kit.editorKitUtils
 
-internal import std.collection.*
-internal import std.regex.*
-internal import ohos.base.*
+internal import std.collection.HashMap
+internal import std.regex.Regex
+internal import std.regex.MatchData
 
 public class WordsManager {
     // 可以单独字符[a-zA-Z0-9_]，若有连字符-，必须在[a-zA-Z0-9_]内容中间

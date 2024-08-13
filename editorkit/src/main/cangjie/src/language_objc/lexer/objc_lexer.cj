@@ -2,8 +2,6 @@
 
 package editorkit.language_objc.lexer
 
-internal import editorkit.language_base.common.*
-
 let OBJC_TYPE_ARRAY = Array<String>(["bool", "char", "div_t", "double", "float", "int", "ldiv_t", "long", "short",
 "signed", "size_t", "unsigned", "void", "wchar_t", "@protocol", "@end", "@class", "@interface", "@property",
 "id", "instancetype", "self", "Class", "Method", "inline", "in", "out", "inout", "bycopy", "byref", "oneway", 

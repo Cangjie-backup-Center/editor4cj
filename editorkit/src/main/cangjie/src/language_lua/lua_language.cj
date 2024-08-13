@@ -2,9 +2,8 @@
 
 package editorkit.language_lua
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_lua.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_lua.lexer.LuaStyler
 
 public class LuaLanguage <: Language {
     private var languageName: String

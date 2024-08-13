@@ -2,8 +2,6 @@
 
 package editorkit.language_dart.lexer
 
-internal import editorkit.language_base.common.*
-
 func getDartTokenFromStr(str: String): DARTTOKEN {
 
     var token: DARTTOKEN = match (str) {

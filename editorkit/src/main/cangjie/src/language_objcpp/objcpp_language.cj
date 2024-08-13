@@ -2,9 +2,8 @@
 
 package editorkit.language_objcpp
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_objcpp.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_objcpp.lexer.ObjCppStyler
 
 public class ObjCppLanguage <: Language {
     private var languageName: String

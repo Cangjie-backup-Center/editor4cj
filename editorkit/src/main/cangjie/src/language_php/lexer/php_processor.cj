@@ -2,11 +2,12 @@
 
 package editorkit.language_php.lexer
 
-internal import std.collection.*
-internal import editorkit.language_base.processor.*
-internal import editorkit.language_base.common.*
-internal import editorkit.language_base.model.*
-internal import editorkit.treesitter.*
+internal import editorkit.language_base.processor.LanguageProcessor
+internal import editorkit.language_base.common.getLanguageFromStr
+internal import editorkit.language_base.common.getProcessedContent
+internal import editorkit.language_base.model.TokenInfo
+internal import editorkit.treesitter.Node
+internal import editorkit.treesitter.Parser
 
 public class PhpProcessor <: LanguageProcessor {
     private var tokenList = ArrayList<TokenInfo<PHPTOKEN>>()

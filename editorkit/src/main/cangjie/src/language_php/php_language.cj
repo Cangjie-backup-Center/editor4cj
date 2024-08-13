@@ -2,9 +2,8 @@
 
 package editorkit.language_php
 
-internal import editorkit.language_base.*
-internal import editorkit.language_base.styler.*
-internal import editorkit.language_php.lexer.*
+internal import editorkit.language_base.Language
+internal import editorkit.language_php.lexer.PhpStyler
 
 public class PhpLanguage <: Language {
     private var languageName: String
