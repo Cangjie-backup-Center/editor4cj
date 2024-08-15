@@ -18,7 +18,7 @@ public class BashStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let bashProcessor = BashProcessor()
-        bashProcessor.execute(spansValue, oldTree)
+        bashProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = bashProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

@@ -18,7 +18,7 @@ public class RustStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let RustProcessor = RustProcessor()
-        RustProcessor.execute(spansValue, oldTree)
+        RustProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = RustProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

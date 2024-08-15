@@ -18,7 +18,7 @@ public class PythonStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let PythonProcessor = PythonProcessor()
-        PythonProcessor.execute(spansValue, oldTree)
+        PythonProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = PythonProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

@@ -18,7 +18,7 @@ public class SqlStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let sqlProcessor = SqlProcessor()
-        sqlProcessor.execute(spansValue, oldTree)
+        sqlProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = sqlProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

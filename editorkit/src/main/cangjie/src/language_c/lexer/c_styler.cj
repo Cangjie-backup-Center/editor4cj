@@ -18,7 +18,7 @@ public class CStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let cProcessor = CProcessor()
-        cProcessor.execute(spansValue, oldTree)
+        cProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = cProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

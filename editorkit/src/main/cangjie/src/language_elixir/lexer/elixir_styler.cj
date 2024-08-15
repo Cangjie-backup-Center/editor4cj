@@ -18,7 +18,7 @@ public class ElixirStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let elixirProcessor = ElixirProcessor()
-        elixirProcessor.execute(spansValue, oldTree)
+        elixirProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = elixirProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

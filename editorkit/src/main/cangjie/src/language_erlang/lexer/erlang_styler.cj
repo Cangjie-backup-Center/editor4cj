@@ -18,7 +18,7 @@ public class ErlangStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let erlangProcessor = ErlangProcessor()
-        erlangProcessor.execute(spansValue, oldTree)
+        erlangProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = erlangProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

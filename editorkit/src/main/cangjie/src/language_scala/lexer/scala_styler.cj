@@ -18,7 +18,7 @@ public class ScalaStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let scalaProcessor = ScalaProcessor()
-        scalaProcessor.execute(spansValue, oldTree)
+        scalaProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = scalaProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

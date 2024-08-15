@@ -18,7 +18,7 @@ public class KotlinStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let kotlinProcessor = KotlinProcessor()
-        kotlinProcessor.execute(spansValue, oldTree)
+        kotlinProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = kotlinProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

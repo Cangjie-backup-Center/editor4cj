@@ -18,7 +18,7 @@ public class DartStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let dartProcessor = DartProcessor()
-        dartProcessor.execute(spansValue, oldTree)
+        dartProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = dartProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

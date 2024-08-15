@@ -18,7 +18,7 @@ public class RacketStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let racketProcessor = RacketProcessor()
-        racketProcessor.execute(spansValue, oldTree)
+        racketProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = racketProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

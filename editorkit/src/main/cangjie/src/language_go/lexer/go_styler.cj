@@ -18,7 +18,7 @@ public class GoStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let goProcessor = GoProcessor()
-        goProcessor.execute(spansValue, oldTree)
+        goProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = goProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

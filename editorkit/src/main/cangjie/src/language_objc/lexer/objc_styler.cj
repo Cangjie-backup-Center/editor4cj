@@ -18,7 +18,7 @@ public class ObjCStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let objcProcessor = ObjCProcessor()
-        objcProcessor.execute(spansValue, oldTree)
+        objcProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = objcProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

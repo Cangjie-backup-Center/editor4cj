@@ -18,7 +18,7 @@ public class TypescriptStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let TypescriptProcessor = TypescriptProcessor()
-        TypescriptProcessor.execute(spansValue, oldTree)
+        TypescriptProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = TypescriptProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

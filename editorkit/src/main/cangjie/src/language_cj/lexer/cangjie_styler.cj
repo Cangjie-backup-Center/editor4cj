@@ -18,7 +18,7 @@ public class CJStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let cjProcessor = CangjieProcessor()
-        cjProcessor.execute(spansValue, oldTree)
+        cjProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = cjProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

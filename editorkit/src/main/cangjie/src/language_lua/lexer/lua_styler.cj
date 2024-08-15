@@ -18,7 +18,7 @@ public class LuaStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let luaProcessor = LuaProcessor()
-        luaProcessor.execute(spansValue, oldTree)
+        luaProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = luaProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

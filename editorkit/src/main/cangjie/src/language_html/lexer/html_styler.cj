@@ -18,7 +18,7 @@ public class HtmlStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let htmlProcessor = HtmlProcessor()
-        htmlProcessor.execute(spansValue, oldTree)
+        htmlProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = htmlProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

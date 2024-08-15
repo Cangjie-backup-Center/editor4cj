@@ -18,7 +18,7 @@ public class RStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let rProcessor = RProcessor()
-        rProcessor.execute(spansValue, oldTree)
+        rProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = rProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

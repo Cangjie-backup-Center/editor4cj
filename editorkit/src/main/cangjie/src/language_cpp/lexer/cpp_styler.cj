@@ -18,7 +18,7 @@ public class CppStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let CppProcessor = CppProcessor()
-        CppProcessor.execute(spansValue, oldTree)
+        CppProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = CppProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

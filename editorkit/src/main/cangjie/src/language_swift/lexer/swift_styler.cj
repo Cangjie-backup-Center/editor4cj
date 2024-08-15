@@ -18,7 +18,7 @@ public class SwiftStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let SwiftProcessor = SwiftProcessor()
-        SwiftProcessor.execute(spansValue, oldTree)
+        SwiftProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = SwiftProcessor.getTokenList()
         for (tokenInfo in lexer) {
             match(tokenInfo.getTsType()) {

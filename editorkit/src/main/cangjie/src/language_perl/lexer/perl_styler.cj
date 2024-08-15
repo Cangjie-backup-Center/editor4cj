@@ -18,7 +18,7 @@ public class PerlStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let perlProcessor = PerlProcessor()
-        perlProcessor.execute(spansValue, oldTree)
+        perlProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = perlProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

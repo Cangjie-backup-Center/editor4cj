@@ -18,7 +18,7 @@ public class RubyStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let rubyProcessor = RubyProcessor()
-        rubyProcessor.execute(spansValue, oldTree)
+        rubyProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = rubyProcessor.getTokenList()
 
         for (tokenInfo in lexer) {

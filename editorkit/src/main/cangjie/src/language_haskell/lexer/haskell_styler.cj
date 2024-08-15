@@ -18,7 +18,7 @@ public class HaskellStyler <: LanguageStyler {
     public func execute(spansValue: String, oldTree: Tree): ArrayList<SyntaxHighlightResult> {
         var syntaxHighlightResults = ArrayList<SyntaxHighlightResult>()
         let haskellProcessor = HaskellProcessor()
-        haskellProcessor.execute(spansValue, oldTree)
+        haskellProcessor.lexer(spansValue, oldTree, languageName)
         var lexer = haskellProcessor.getTokenList()
 
         for (tokenInfo in lexer) {
