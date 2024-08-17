@@ -22,7 +22,7 @@ public class PerlProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -35,11 +35,11 @@ public class PerlProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = PERLTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "variable_declaration" && typeArray.contains(nodeType)) {
+                                    } else if (pNode.getNodeType() == "variable_declaration" && typeArray.contains(nodeType)) {
                                         tsType = PERLTOKEN.TYPE_IDENTIFIER
-                                    } else if (pNode.getNodeType().toString() == "package_name" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "package_name" && nodeType == "identifier") {
                                         tsType = PERLTOKEN.TYPE_IDENTIFIER
                                     }
                                 }
@@ -72,7 +72,7 @@ public class PerlProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

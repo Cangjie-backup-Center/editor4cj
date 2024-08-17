@@ -17,7 +17,7 @@ public class TypescriptProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,11 +30,11 @@ public class TypescriptProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (parentTypes.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (parentTypes.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = TYPESCRIPTTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "method_definition" && nodeType == "property_identifier") {
+                                    } else if (pNode.getNodeType() == "method_definition" && nodeType == "property_identifier") {
                                         tsType = TYPESCRIPTTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "member_expression" && nodeType == "property_identifier") {
+                                    } else if (pNode.getNodeType() == "member_expression" && nodeType == "property_identifier") {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = TYPESCRIPTTOKEN.FUNCTION
                                         }
@@ -55,7 +55,7 @@ public class TypescriptProcessor <: LanguageProcessor {
 
         let nodeIsMissing: Bool = node.isMissing()
         if (!node.hasError() && !nodeIsMissing) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

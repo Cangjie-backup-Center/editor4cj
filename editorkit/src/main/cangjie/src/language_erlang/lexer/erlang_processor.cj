@@ -19,7 +19,7 @@ public class ErlangProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -33,11 +33,11 @@ public class ErlangProcessor <: LanguageProcessor {
             match(parent) {
                 case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                     if (!pNodeIsMissing) {
-                                        if (methodNodeArray.contains(pNode.getNodeType().toString()) && nodeType == "atom") {
+                                        if (methodNodeArray.contains(pNode.getNodeType()) && nodeType == "atom") {
                                             tsType = ERLANGTOKEN.METHOD
-                                        } else if (typeNodeArray.contains(pNode.getNodeType().toString()) && nodeType == "atom") {
+                                        } else if (typeNodeArray.contains(pNode.getNodeType()) && nodeType == "atom") {
                                             tsType = ERLANGTOKEN.TYPE_IDENTIFIER
-                                        } else if (keyNodeArray.contains(pNode.getNodeType().toString()) && nodeType == "atom") {
+                                        } else if (keyNodeArray.contains(pNode.getNodeType()) && nodeType == "atom") {
                                             tsType = ERLANGTOKEN.OTHER_KEY
                                         }
                                     }
@@ -56,7 +56,7 @@ public class ErlangProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

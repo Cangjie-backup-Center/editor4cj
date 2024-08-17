@@ -25,35 +25,3 @@
   build = {incremental = true, lto = ""}
   customized-option = {debug = "-g -Woff all", release = "--fast-math -O2 -Woff all"}
   test = {}
-
-[ffi.c]
-  tree_sitter = { path = "../../../third_party" }
-  c_parser = { path = "../../../third_party" }
-  cj_parser = { path = "../../../third_party" }
-  java_parser = { path = "../../../third_party" }
-  go_parser = { path = "../../../third_party" }
-  kotlin_parser = { path = "../../../third_party" }
-  swift_parser = { path = "../../../third_party" }
-  cpp_parser = { path = "../../../third_party" }
-  csharp_parser = { path = "../../../third_party" }
-  javascript_parser = { path = "../../../third_party" }
-  python_parser = { path = "../../../third_party" }
-  rust_parser = { path = "../../../third_party" }
-  typescript_parser = { path = "../../../third_party" }
-  php_parser = { path = "../../../third_party" }
-  ruby_parser = { path = "../../../third_party" }
-  sql_parser = { path = "../../../third_party" }
-  lua_parser = { path = "../../../third_party" }
-  dart_parser = { path = "../../../third_party" }
-  elixir_parser = { path = "../../../third_party" }
-  erlang_parser = { path = "../../../third_party" }
-  scala_parser = { path = "../../../third_party" }
-  html_parser = { path = "../../../third_party" }
-  racket_parser = { path = "../../../third_party" }
-  objc_parser = { path = "../../../third_party" }
-  objcpp_parser = { path = "../../../third_party" }
-  bash_parser = { path = "../../../third_party" }
-  haskell_parser = { path = "../../../third_party" }
-  perl_parser = { path = "../../../third_party" }
-  r_parser = { path = "../../../third_party" }
-

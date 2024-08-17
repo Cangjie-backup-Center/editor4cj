@@ -6,6 +6,7 @@ internal import ohos.base.Color
 internal import ohos.base.Main
 internal import ohos.base.LengthProp
 internal import ohos.component.*
+internal import ohos.state_manage.LocalStorage
 internal import ohos.state_manage.ObservedArrayList
 internal import ohos.state_manage.SubscriberManager
 internal import ohos.state_manage.ObservedProperty
@@ -17,6 +18,7 @@ internal import std.collection.ArrayList
 internal import std.math.abs
 internal import std.sync.Timer
 internal import std.time.Duration
+internal import editorkit.treesitter.deinitLib
 
 @Component
 public class EditorKit {
@@ -76,6 +78,10 @@ public class EditorKit {
 
     protected override func aboutToAppear() {
         editorKitController.bindEditorKit(this)
+    }
+
+    protected func aboutToDisAppear() {
+        deinitLib()
     }
 
     public func build() {

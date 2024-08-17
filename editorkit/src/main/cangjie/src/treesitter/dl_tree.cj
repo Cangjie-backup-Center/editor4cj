@@ -22,18 +22,18 @@ public class Tree {
 
     public func setTree(tree: CPointer<Unit>) {
         if(!isNull()) {
-            unsafe { ts_tree_delete(this.tree) }
+            cjtsTreeDelete(this.tree)
         }
         this.tree = tree
     }
 
     public func getRootNode(): Node {
-        let node = unsafe { ts_tree_root_node(this.tree) }
+        let node = cjtsTreeRootNode(this.tree)
         Node(node)
     }
 
     public func clone(): CPointer<Unit> {
-        unsafe { ts_tree_copy(this.tree) }
+        cjtsTreeCopy(this.tree)
     }
 
     public func getTree() {
@@ -42,7 +42,7 @@ public class Tree {
 
     public func close() {
         if(!isNull()) {
-            unsafe { ts_tree_delete(this.tree) }
+            cjtsTreeDelete(this.tree)
         }
     }
 }

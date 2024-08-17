@@ -18,7 +18,7 @@ public class CppProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -31,15 +31,15 @@ public class CppProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = CPPTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "function_declarator" && nodeType == "field_identifier") {
+                                    } else if (pNode.getNodeType() == "function_declarator" && nodeType == "field_identifier") {
                                         tsType = CPPTOKEN.FUNCTION
-                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "field_identifier") {
+                                    } else if (attrMethodArray.contains(pNode.getNodeType()) && nodeType == "field_identifier") {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = CPPTOKEN.FUNCTION
                                         }
-                                    } else if (pNode.getNodeType().toString() == "init_declarator" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "init_declarator" && nodeType == "identifier") {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = CPPTOKEN.FUNCTION
                                         }
@@ -60,7 +60,7 @@ public class CppProcessor <: LanguageProcessor {
 
         let nodeIsMissing: Bool = node.isMissing()
         if (!node.hasError() && !nodeIsMissing) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

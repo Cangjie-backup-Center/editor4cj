@@ -18,7 +18,7 @@ public class DartProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -32,13 +32,13 @@ public class DartProcessor <: LanguageProcessor {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 let isAnnotation: Bool = nodeType == "@" || nodeType == "identifier"
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = DARTTOKEN.METHOD
-                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (attrMethodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = DARTTOKEN.METHOD
                                         }
-                                    } else if (pNode.getNodeType().toString() == "annotation" && isAnnotation) {
+                                    } else if (pNode.getNodeType() == "annotation" && isAnnotation) {
                                         tsType = DARTTOKEN.ANNOTATION
                                     }
                                 }
@@ -55,7 +55,7 @@ public class DartProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

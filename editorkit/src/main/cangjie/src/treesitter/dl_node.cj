@@ -8,42 +8,42 @@ public class Node {
     public init(node: TSNode) {
         this.node = node
     }
-    
+
     public func isNull(): Bool {
-        unsafe { ts_node_is_null(this.node) }
+        cjtsNodeIsNull(this.node)
     }
 
     public func getChild(child_index: UInt32): Node {
-        let child = unsafe { ts_node_child(this.node, child_index) }
+        let child = cjtsNodeChild(this.node, child_index)
         Node(child)
     }
 
     public func getChildCount(): UInt32 {
-        unsafe { ts_node_child_count(this.node) }
+        cjtsNodeChildCount(this.node)
     }
 
     public func getStartByte(): UInt32 {
-        unsafe { ts_node_start_byte(this.node) }
+        cjtsNodeStartByte(this.node)
     }
 
     public func getEndByte(): UInt32 {
-        unsafe { ts_node_end_byte(this.node) }
+        cjtsNodeEndByte(this.node)
     }
 
-    public func getNodeType(): CString {
-        unsafe { ts_node_type(this.node) }
+    public func getNodeType(): String {
+        cjtsNodeType(this.node)
     }
 
     public func hasError(): Bool {
-        unsafe { ts_node_has_error(this.node) }
+        cjtsNodeHasError(this.node)
     }
 
     public func isMissing(): Bool {
-        unsafe { ts_node_is_missing(this.node) }
+        cjtsNodeIsMissing(this.node)
     }
 
     public func walk(): TreeCursor {
-        let cursor = unsafe { ts_tree_cursor_new(this.node) }
+        let cursor = cjtsTreeCursorNew(this.node)
         TreeCursor(cursor);
     }
 

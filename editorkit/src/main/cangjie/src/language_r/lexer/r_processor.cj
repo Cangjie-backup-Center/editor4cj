@@ -17,7 +17,7 @@ public class RProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,7 +30,7 @@ public class RProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = RTOKEN.FUNCTION
                                     } 
                                 }
@@ -52,7 +52,7 @@ public class RProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

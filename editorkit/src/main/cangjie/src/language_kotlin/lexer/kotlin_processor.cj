@@ -17,7 +17,7 @@ public class KotlinProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,9 +30,9 @@ public class KotlinProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "simple_identifier") {
                                         tsType = KOTLINTOKEN.FUNCTION
-                                    } else if(pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
+                                    } else if(pNode.getNodeType() == "class_declaration" && nodeType == "type_identifier") {
                                         tsType = KOTLINTOKEN.IDENTIFIER
                                     }
                                 }
@@ -51,7 +51,7 @@ public class KotlinProcessor <: LanguageProcessor {
 
         let nodeIsMissing: Bool = node.isMissing()
         if (!node.hasError() && !nodeIsMissing) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

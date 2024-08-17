@@ -22,7 +22,7 @@ public class ObjCProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -35,15 +35,15 @@ public class ObjCProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = OBJCTOKEN.FUNCTION
-                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (attrMethodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == ":") {
                                             tsType = OBJCTOKEN.FUNCTION
                                         }
-                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (typeArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = OBJCTOKEN.TYPE_IDENTIFIER
-                                    } else if (pNode.getNodeType().toString() == "message_expression" && nodeType == "type_identifier") {
+                                    } else if (pNode.getNodeType() == "message_expression" && nodeType == "type_identifier") {
                                         tsType = OBJCTOKEN.IDENTIFIER
                                     }
                                 }
@@ -69,7 +69,7 @@ public class ObjCProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

@@ -19,7 +19,7 @@ public class CSharpProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -32,16 +32,16 @@ public class CSharpProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    let isIfProcessor: Bool = pNode.getNodeType().toString() == "if_directive" && nodeType == "if"
-                                    let isElseProcessor: Bool = pNode.getNodeType().toString() == "else_directive" && nodeType == "else"
-                                    let isElifProcessor: Bool = pNode.getNodeType().toString() == "elif_directive" && nodeType == "elif"
+                                    let isIfProcessor: Bool = pNode.getNodeType() == "if_directive" && nodeType == "if"
+                                    let isElseProcessor: Bool = pNode.getNodeType() == "else_directive" && nodeType == "else"
+                                    let isElifProcessor: Bool = pNode.getNodeType() == "elif_directive" && nodeType == "elif"
                                     if (isIfProcessor || isElseProcessor || isElifProcessor) {
                                         tsType = CSHARPTOKEN.PREPROCESSOR
-                                    } else if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.FUNCTION
-                                    } else if (["array_type", "variable_declaration"].contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (["array_type", "variable_declaration"].contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = CSHARPTOKEN.PREDEFINED_TYPE
-                                    } else if (attrMethodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (attrMethodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         if (source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = CSHARPTOKEN.FUNCTION
                                         }
@@ -62,7 +62,7 @@ public class CSharpProcessor <: LanguageProcessor {
 
         let nodeIsMissing: Bool = node.isMissing()
         if (!node.hasError() && !nodeIsMissing) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

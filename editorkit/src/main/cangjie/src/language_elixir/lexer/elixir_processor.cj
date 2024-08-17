@@ -16,7 +16,7 @@ public class ElixirProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -29,9 +29,9 @@ public class ElixirProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "call" && nodeType == "identifier") {
+                                    if (pNode.getNodeType() == "call" && nodeType == "identifier") {
                                         tsType = ELIXIRTOKEN.METHOD
-                                    } else if (pNode.getNodeType().toString() == "dot" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "dot" && nodeType == "identifier") {
                                         if (Int64(endByte+1) < source.size && ["(", " "].contains(source[Int64(endByte)..Int64(endByte+1)])) {
                                             tsType = ELIXIRTOKEN.METHOD
                                         }
@@ -66,7 +66,7 @@ public class ElixirProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

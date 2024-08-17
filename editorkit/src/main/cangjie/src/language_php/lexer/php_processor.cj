@@ -20,7 +20,7 @@ public class PhpProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -33,7 +33,7 @@ public class PhpProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodList.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                    if (methodList.contains(pNode.getNodeType()) && nodeType == "name") {
                                         tsType = PHPTOKEN.METHOD
                                     }
                                 }
@@ -50,7 +50,7 @@ public class PhpProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeList.contains(node.getNodeType().toString())) {
+            if (leafNodeList.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

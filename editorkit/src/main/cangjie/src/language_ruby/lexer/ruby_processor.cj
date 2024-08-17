@@ -17,7 +17,7 @@ public class RubyProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,9 +30,9 @@ public class RubyProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "method" && nodeType == "identifier") {
+                                    if (pNode.getNodeType() == "method" && nodeType == "identifier") {
                                         tsType = RUBYTOKEN.METHOD
-                                    } else if (pNode.getNodeType().toString() == "call" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "call" && nodeType == "identifier") {
                                         let specificMethodArray = ["(", " "]
                                         if (specificMethodArray.contains(source[Int64(endByte)..Int64(endByte+1)])) {
                                             tsType = RUBYTOKEN.METHOD
@@ -40,7 +40,7 @@ public class RubyProcessor <: LanguageProcessor {
                                             tsType = RUBYTOKEN.METHOD
                                         }
                                     }
-                                    if (pNode.getNodeType().toString() == "block_parameters" && nodeType == "identifier") {
+                                    if (pNode.getNodeType() == "block_parameters" && nodeType == "identifier") {
                                         tsType = RUBYTOKEN.BLOCK
                                     }
                                 }
@@ -56,7 +56,7 @@ public class RubyProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeList.contains(node.getNodeType().toString())) {
+            if (leafNodeList.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

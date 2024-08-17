@@ -17,7 +17,7 @@ public class ScalaProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,17 +30,17 @@ public class ScalaProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = SCALATOKEN.METHOD
-                                    } else if (pNode.getNodeType().toString() == "field_expression" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "field_expression" && nodeType == "identifier") {
                                         if (Int64(endByte+1) < source.size && source[Int64(endByte)..Int64(endByte+1)] == "(") {
                                             tsType = SCALATOKEN.METHOD
                                         }
-                                    } else if (pNode.getNodeType().toString() == "annotation") {
+                                    } else if (pNode.getNodeType() == "annotation") {
                                         tsType = SCALATOKEN.ANNOTATION
-                                    } else if (pNode.getNodeType().toString() == "self_type" && nodeType == "identifier") {
+                                    } else if (pNode.getNodeType() == "self_type" && nodeType == "identifier") {
                                         tsType = SCALATOKEN.SELF
-                                    } else if (typeNameArray.contains(pNode.getNodeType().toString()) && nodeType == "identifier") {
+                                    } else if (typeNameArray.contains(pNode.getNodeType()) && nodeType == "identifier") {
                                         tsType = SCALATOKEN.TYPE_IDENTIFIER
                                     }
                                 }
@@ -57,7 +57,7 @@ public class ScalaProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

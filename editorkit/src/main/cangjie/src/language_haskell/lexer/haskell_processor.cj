@@ -21,7 +21,7 @@ public class HaskellProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -34,17 +34,17 @@ public class HaskellProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "variable") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "variable") {
                                         tsType = HASKELLTOKEN.FUNCTION
-                                    } else if (variableArray.contains(pNode.getNodeType().toString()) && nodeType == "variable") {
+                                    } else if (variableArray.contains(pNode.getNodeType()) && nodeType == "variable") {
                                         tsType = HASKELLTOKEN.QUANTIFIED_VARIABLES
-                                    } else if (operatorArray.contains(pNode.getNodeType().toString()) && nodeType == "operator") {
+                                    } else if (operatorArray.contains(pNode.getNodeType()) && nodeType == "operator") {
                                         tsType = HASKELLTOKEN.SPECIFIED_OPERATORS
-                                    } else if (pNode.getNodeType().toString() == "apply" && nodeType == "constructor") {
+                                    } else if (pNode.getNodeType() == "apply" && nodeType == "constructor") {
                                         tsType = HASKELLTOKEN.PRIMITIVE_TYPE
-                                    } else if (typeArray.contains(pNode.getNodeType().toString()) && nodeType == "name") {
+                                    } else if (typeArray.contains(pNode.getNodeType()) && nodeType == "name") {
                                         tsType = HASKELLTOKEN.TYPE_IDENTIFIER
-                                    } else if (pNode.getNodeType().toString() == "data_type" && nodeType == "name") {
+                                    } else if (pNode.getNodeType() == "data_type" && nodeType == "name") {
                                         tsType = HASKELLTOKEN.IDENTIFIER
                                     }
                                 }
@@ -60,7 +60,7 @@ public class HaskellProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

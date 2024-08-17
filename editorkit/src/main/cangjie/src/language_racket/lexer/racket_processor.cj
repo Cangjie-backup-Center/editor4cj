@@ -16,7 +16,7 @@ public class RacketProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,7 +30,7 @@ public class RacketProcessor <: LanguageProcessor {
             match(parent) {
                 case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                     if (!pNodeIsMissing) {
-                                        if (pNode.getNodeType().toString() == "list" && nodeType == "symbol"
+                                        if (pNode.getNodeType() == "list" && nodeType == "symbol"
                                             && this.tokenList.size > 0
                                             && this.tokenList[this.tokenList.size-1].getName() == "(") {
                                             tsType = RACKETTOKEN.METHOD
@@ -72,7 +72,7 @@ public class RacketProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

@@ -17,7 +17,7 @@ public class SwiftProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -30,11 +30,11 @@ public class SwiftProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNode.hasError() && !pNodeIsMissing) {
-                                    if (methodArray.contains(pNode.getNodeType().toString()) && nodeType == "simple_identifier") {
+                                    if (methodArray.contains(pNode.getNodeType()) && nodeType == "simple_identifier") {
                                         tsType = SWIFTTOKEN.FUNCTION
-                                    } else if (pNode.getNodeType().toString() == "raw_str_interpolation" && nodeType == ")") {
+                                    } else if (pNode.getNodeType() == "raw_str_interpolation" && nodeType == ")") {
                                         tsType = SWIFTTOKEN.DOUBLE_QUOTED_STRING
-                                    } else if (pNode.getNodeType().toString() == "class_declaration" && nodeType == "type_identifier") {
+                                    } else if (pNode.getNodeType() == "class_declaration" && nodeType == "type_identifier") {
                                         tsType = SWIFTTOKEN.IDENTIFIER
                                     }
                                 }
@@ -47,13 +47,13 @@ public class SwiftProcessor <: LanguageProcessor {
     }
 
     public override func getTokenInfoList(source: String, node: Node, parent: Option<Node>): Unit {
-        if (node.isNull() || (!node.hasError() && !node.isMissing() && node.getNodeType().toString() == "\n")) {
+        if (node.isNull() || (!node.hasError() && !node.isMissing() && node.getNodeType() == "\n")) {
             return
         }
 
         let nodeIsMissing: Bool = node.isMissing()
         if (!node.hasError() && !nodeIsMissing) {
-            if (leafNodeTypes.contains(node.getNodeType().toString())) {
+            if (leafNodeTypes.contains(node.getNodeType())) {
                 pushTokenList(source, node, parent)
                 return
             }

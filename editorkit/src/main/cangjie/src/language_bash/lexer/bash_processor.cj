@@ -14,7 +14,7 @@ public class BashProcessor <: LanguageProcessor {
     }
 
     public func pushTokenList(source: String, node: Node, parent: Option<Node>): Unit {
-        let nodeType = node.getNodeType().toString()
+        let nodeType = node.getNodeType()
         let startByte = UIntNative(node.getStartByte())
         let endByte = UIntNative(node.getEndByte())
         let nameStr = source[Int64(startByte)..Int64(endByte)]
@@ -27,9 +27,9 @@ public class BashProcessor <: LanguageProcessor {
         match(parent) {
             case Some(pNode) => let pNodeIsMissing: Bool = pNode.isMissing()
                                 if (!pNodeIsMissing) {
-                                    if (pNode.getNodeType().toString() == "function_definition" && nodeType == "word") {
+                                    if (pNode.getNodeType() == "function_definition" && nodeType == "word") {
                                         tsType = BASHTOKEN.METHOD
-                                    } else if (pNode.getNodeType().toString() == "command_name" && nodeType == "word") {
+                                    } else if (pNode.getNodeType() == "command_name" && nodeType == "word") {
                                         tsType = BASHTOKEN.COMMAND_NAME
                                     }
                                 }
@@ -46,7 +46,7 @@ public class BashProcessor <: LanguageProcessor {
         }
 
         if (!node.isMissing()) {
-            if (node.getNodeType().toString() == "simple_expansion") {
+            if (node.getNodeType() == "simple_expansion") {
                 pushTokenList(source, node, parent)
                 return
             }
